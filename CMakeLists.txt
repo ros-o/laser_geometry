@@ -11,7 +11,7 @@ find_package(catkin REQUIRED
         tf2_geometry_msgs
 )
 
-find_package(Boost REQUIRED COMPONENTS system thread)
+find_package(Boost REQUIRED COMPONENTS thread)
 
 find_package(Eigen3 REQUIRED)
 # Handle FindEigen3 module's differing definitions
