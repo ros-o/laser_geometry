@@ -18,6 +18,10 @@ find_package(Eigen3 REQUIRED)
 if(NOT DEFINED EIGEN3_INCLUDE_DIRS AND DEFINED EIGEN3_INCLUDE_DIR)
   set(EIGEN3_INCLUDE_DIRS ${EIGEN3_INCLUDE_DIR})
 endif()
+if(TARGET Eigen3::Eigen)
+  get_target_property(EIGEN3_INCLUDE_DIRS Eigen3::Eigen INTERFACE_INCLUDE_DIRECTORIES)
+  set(EIGEN3_LIBRARIES Eigen3::Eigen)
+endif()
 
 catkin_python_setup()
 
@@ -35,7 +39,7 @@ include_directories(include
 )
 
 add_library(laser_geometry src/laser_geometry.cpp)
-target_link_libraries(laser_geometry ${Boost_LIBRARIES} ${tf_LIBRARIES})
+target_link_libraries(laser_geometry ${Boost_LIBRARIES} ${tf_LIBRARIES} ${EIGEN3_LIBRARIES})
 
 if(CATKIN_ENABLE_TESTING)
   find_package(rostest REQUIRED)
